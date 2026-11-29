@@ -17,9 +17,15 @@ public class RoadController : MonoBehaviour
     public static float TotalDistance = 0;
     public float TotalDistanceDisplayValue = 0;
     public bool gameover;
+    public float EndDistance = 200f;
+    public GameObject FinishLinePrefab;
+    
+    public static bool finishSpawned = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (TotalDistance >= EndDistance)
+            return;
         for (int i = 0; i < 50; i++)
         {
             Instantiate(ObjectList[Random.Range((int)0, (int)ObjectList.Count)],
@@ -33,12 +39,18 @@ public class RoadController : MonoBehaviour
     {
         if (GameManager.GameOver)
             return;
+        if (TotalDistance >= EndDistance && finishSpawned == false)
+        {
+            finishSpawned = true;
+
+            Instantiate(FinishLinePrefab,new Vector3(0,0,RoadLength),Quaternion.identity,transform);
+        }
 
         transform.position -= new Vector3(0, 0, RoadSpeed * Time.deltaTime * (TotalDistance/100 + 1));
         TotalDistance += RoadSpeed * Time.deltaTime;
         TotalDistanceDisplayValue = TotalDistance;
 
-        if (transform.position.z < 30 && SpawnedMoreRoad == false)
+        if (transform.position.z < 30 && SpawnedMoreRoad == false && TotalDistance < EndDistance)
         {
             MoreRoadInstance = Instantiate(MoreRoad, new Vector3(0, 0, transform.position.z + RoadLength), transform.rotation);
             MoreRoadInstance.GetComponent<RoadController>().MoreRoad = MoreRoad;

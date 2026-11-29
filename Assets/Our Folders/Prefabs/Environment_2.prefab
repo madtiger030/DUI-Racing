@@ -454,16 +454,19 @@ MonoBehaviour:
   MoreRoadInstance: {fileID: 0}
   RoadLength: 100
   RoadSpeed: 5
-  ObstacleLengthSpacing: 10
+  ObstacleLengthSpacing: 9
   ObstacleWidthSpacing: 3
   ObjectList:
   - {fileID: 992973330407687561, guid: 86f6ce31edd930f4aa463e3cd7763ef3, type: 3}
   - {fileID: 4612749048907525834, guid: a0462d9a7afa0a343a4eb034256c9c27, type: 3}
   - {fileID: 2654538416176729850, guid: 6ada33915517b4742ab534201d78215f, type: 3}
   - {fileID: 4933807409472283496, guid: fe903e2cdba47d640931d38cd1891867, type: 3}
-  - {fileID: 7879673303212192004, guid: 5cfcc4136016ec64d8a30a10e85e6258, type: 3}
+  - {fileID: 3786326439804512758, guid: f4e73d783d681e04ca355f6c8a50af8e, type: 3}
   ObjectStorage: {fileID: 4221653175182608666}
+  TotalDistanceDisplayValue: 0
   gameover: 0
+  EndDistance: 200
+  FinishLinePrefab: {fileID: 300879353891983139, guid: eeae8cce8eba34b459f8eb8e3353adf1, type: 3}
 --- !u!1001 &1651385157868723812
 PrefabInstance:
   m_ObjectHideFlags: 0

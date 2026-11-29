@@ -10,6 +10,19 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     public int score = 0;
     public TextMeshProUGUI scoreText;
+    public GameObject drunkeyestop;
+    public GameObject drunkeyesbot;
+  
+    private float timer;
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+       
+    }
 
     private void Awake()
     {
@@ -30,7 +43,11 @@ public class GameManager : MonoBehaviour
         if (GameOver)
             return;
         GameOver = true;
-
+        if (instance.drunkeyestop != null && instance.drunkeyesbot != null)
+        {
+            instance.drunkeyestop.SetActive(false);
+            instance.drunkeyesbot.SetActive(false);
+        }
         instance.gameOverPanel.SetActive(true);
         instance.finalScoreText.text = "SCORE: " + instance.score;
         Time.timeScale = 0f;
@@ -42,10 +59,32 @@ public class GameManager : MonoBehaviour
         GameOver = false;
         RoadController.TotalDistance = 0;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (drunkeyesbot != null && drunkeyestop != null)
+        {
+            drunkeyesbot.SetActive(true);
+            drunkeyestop.SetActive(true);
+        }
     }
     public void QuitGame()
     {
         Application.Quit();
-        Debug.Log("QUITTING GAME");
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
+    public void EndReached()
+    {
+        int drinks = score;
+        if(drinks == 0)
+        {
+            Debug.Log("Good ENDING");
+        }else if(drinks <=2)
+        {
+            Debug.Log("POLICE ENDING");
+        }
+        else
+        {
+            Debug.Log("CRASH ENDING");
+        }
     }
 }
