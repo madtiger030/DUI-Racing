@@ -12,8 +12,17 @@ EditorBuildSettings:
     path: Assets/Scenes/TutorialScene.unity
     guid: b916b82ec999b4447a6123de251261af
   - enabled: 1
-    path: Assets/Scenes/Eric-Atmosphere.unity
+    path: Assets/Scenes/MainGame.unity
     guid: 1ae2e306c73006f4193809bb0532cef9
+  - enabled: 1
+    path: Assets/Scenes/Ending one scene.unity
+    guid: e934cd66293d0d4498477bdc8357a13f
+  - enabled: 1
+    path: Assets/Scenes/Ending two scene.unity
+    guid: 2048ffffaf44d9042be65a1cecd07944
+  - enabled: 1
+    path: Assets/Scenes/Ending three scene.unity
+    guid: be21a1931462d44479d28e864dbdf81e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

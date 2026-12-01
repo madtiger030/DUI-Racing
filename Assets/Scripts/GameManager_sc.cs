@@ -77,6 +77,7 @@ public class GameManager : MonoBehaviour
         int drinks = score;
         if(drinks == 0)
         {
+            SceneManager.LoadScene("Ending one scene");
             Debug.Log("Good ENDING");
         }else if(drinks <=2)
         {

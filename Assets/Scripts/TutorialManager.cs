@@ -87,7 +87,7 @@ public class TutorialManager : MonoBehaviour
 
         if (gameReadyToLoad && Input.GetKeyDown(KeyCode.Return))
         {
-            SceneManager.LoadScene("Eric-Atmosphere");
+            SceneManager.LoadScene("MainGame");
         }
     }
 }
