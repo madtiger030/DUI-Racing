@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 
@@ -10,18 +11,33 @@ public class PoliceController : MonoBehaviour
 
     public Light redLight;
     public Light blueLight;
+    public AudioSource policeSiren;
+
+    public float sirenLeadTime = 0.5f;
+
     private bool activated = false;
+    private bool sirenStarted = false;
 
     void Start()
     {
         redLight.enabled = false;
         blueLight.enabled = false;
     }
-    // Update is called once per frame
+
     void Update()
     {
         if (activated)
             return;
+
+        if (!sirenStarted && distanceTravelled >=
+            stopDistance - PoliceSpeed * sirenLeadTime)
+        {
+            sirenStarted = true;
+
+            if (policeSiren != null)
+                policeSiren.Play();
+        }
+
         if (distanceTravelled >= stopDistance)
         {
             activated = true;
@@ -29,15 +45,13 @@ public class PoliceController : MonoBehaviour
             StartCoroutine(FlashLights());
         }
 
-
-
         float movement = PoliceSpeed * Time.deltaTime;
 
         transform.position -= new Vector3(-movement, 0, 0);
 
         distanceTravelled += movement;
-
     }
+
     System.Collections.IEnumerator FlashLights()
     {
         while (true)
@@ -52,6 +66,5 @@ public class PoliceController : MonoBehaviour
 
             yield return new WaitForSeconds(0.2f);
         }
-
     }
 }
