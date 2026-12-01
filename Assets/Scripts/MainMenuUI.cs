@@ -36,6 +36,7 @@ public class MainMenuUI : MonoBehaviour
     public void CloseCredits()
     {
         creditsPanel.SetActive(false);
+        
         menuButtons.SetActive(true);
     }
 
