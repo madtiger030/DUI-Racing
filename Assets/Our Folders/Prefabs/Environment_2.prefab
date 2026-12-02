@@ -1257,7 +1257,7 @@ MonoBehaviour:
   MoreRoad: {fileID: 0}
   MoreRoadInstance: {fileID: 0}
   RoadLength: 100
-  RoadSpeed: 10
+  RoadSpeed: 5
   ObstacleLengthSpacing: 9
   ObstacleWidthSpacing: 3
   ObjectList:
