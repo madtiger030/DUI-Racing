@@ -95,10 +95,5 @@ public class GameManager : MonoBehaviour
             Debug.Log("POLICE ENDING");
 
         }
-        else
-        {
-            SceneManager.LoadScene("Ending three scene");
-            Debug.Log("CRASH ENDING");
-        }
     }
 }
