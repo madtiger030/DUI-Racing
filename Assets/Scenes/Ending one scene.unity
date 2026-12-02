@@ -2766,7 +2766,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Endings discovered: 0/3'
+  m_text: UNIQUE ENDING FOUND
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ff28a8643b2654d8ba5b96e81fa13774, type: 2}
   m_sharedMaterial: {fileID: -1098100836913189650, guid: ff28a8643b2654d8ba5b96e81fa13774, type: 2}
@@ -3073,8 +3073,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   EndPanel: {fileID: 1553486453}
-  cutsceneTime: 3
-  endingCountText: {fileID: 619810726}
+  cutsceneTime: 11
 --- !u!4 &667576600
 Transform:
   m_ObjectHideFlags: 0
@@ -4435,7 +4434,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 667576599}
         m_TargetAssemblyTypeName: EndManager, Assembly-CSharp
-        m_MethodName: PlayAgain
+        m_MethodName: PlayAgaian
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

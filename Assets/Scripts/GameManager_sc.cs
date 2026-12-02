@@ -4,10 +4,6 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    [Header("Ending Scenes")]
-    [SerializeField] private string goodEndingScene = "Ending one scene";
-    [SerializeField] private string neutralEndingScene = "Ending two scene";
-    [SerializeField] private string badEndingScene = "Ending three scene";
     public GameObject gameOverPanel;
     public TextMeshProUGUI finalScoreText;
     public static bool GameOver = false;
@@ -28,47 +24,13 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            score = 0;
-            EndReached();
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            score = 2;
-            EndReached();
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            score = 3;
-            EndReached();
-        }
-
-        if (Input.GetKeyDown(KeyCode.I))
-        {
-            EndingTracker.ResetEndings();
-
-            Debug.Log("Ending progress reset!");
-            Debug.Log("Unlocked endings: " +
-                EndingTracker.GetUnlockedCount());
-        }
 
     }
 
     private void Awake()
     {
-        instance = this;
-
-        GameOver = false;
-        score = 0;
-
-        RoadController.ResetRoadState();
-
-        Time.timeScale = 1f;
-
         scoreText.text = "Score: 0";
+        instance = this;
         gameOverPanel.SetActive(false);
     }
 
@@ -98,10 +60,14 @@ public class GameManager : MonoBehaviour
     public void PlayAgain()
     {
         Time.timeScale = 1f;
-
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        GameOver = false;
+        RoadController.TotalDistance = 0;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (drunkeyesbot != null && drunkeyestop != null)
+        {
+            drunkeyesbot.SetActive(true);
+            drunkeyestop.SetActive(true);
+        }
     }
     public void QuitGame()
     {
@@ -112,33 +78,13 @@ public class GameManager : MonoBehaviour
     }
     public void EndReached()
     {
-        if (GameOver)
-            return;
-
-        GameOver = true;
-
-        Time.timeScale = 1f;
-
-        if (score == 0)
+        int drinks = score;
+        if(drinks == 0)
         {
-            EndingTracker.UnlockEnding(EndingTracker.Ending.Good);
-
-            Debug.Log("GOOD ENDING");
-            SceneManager.LoadScene(goodEndingScene);
-        }
-        else if (score <= 2)
+            SceneManager.LoadScene("Ending one scene");
+            Debug.Log("Good ENDING");
+        }else if(drinks <=2)
         {
-            EndingTracker.UnlockEnding(EndingTracker.Ending.Neutral);
-
-            Debug.Log("NEUTRAL ENDING - POLICE");
-            SceneManager.LoadScene(neutralEndingScene);
-        }
-        else
-        {
-            EndingTracker.UnlockEnding(EndingTracker.Ending.Bad);
-
-            Debug.Log("BAD ENDING - CRASH");
-            SceneManager.LoadScene(badEndingScene);
             SceneManager.LoadScene("Ending two scene");
             Debug.Log("POLICE ENDING");
 
