@@ -20,6 +20,7 @@ public class EndManager : MonoBehaviour
     public void PlayAgaian()
     {
         SceneManager.LoadScene("MainGame");
+        RoadController.TotalDistance = 0;
     }
     public void LeaveGame()
     {
