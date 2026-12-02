@@ -2907,7 +2907,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1926817349}
         m_TargetAssemblyTypeName: EndManager, Assembly-CSharp
-        m_MethodName: PlayAgaian
+        m_MethodName: PlayAgain
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8868,6 +8868,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   EndPanel: {fileID: 2010671394}
   cutsceneTime: 18
+  endingCountText: {fileID: 1765062557}
 --- !u!4 &1926817350
 Transform:
   m_ObjectHideFlags: 0
@@ -9511,7 +9512,7 @@ SceneRoots:
   - {fileID: 877138276}
   - {fileID: 107410613}
   - {fileID: 145208892}
-  - {fileID: 1926817350}
   - {fileID: 1530556932}
   - {fileID: 2078369071}
   - {fileID: 334845482}
+  - {fileID: 1926817350}

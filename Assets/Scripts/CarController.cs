@@ -11,12 +11,15 @@ public class CarController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.GameOver || Time.timeScale == 0f)
+            return;
+
         //Controls the car
         Controls();
         //Naturally return to 0
@@ -34,14 +37,14 @@ public class CarController : MonoBehaviour
         //Player inputs and rotation
         if (Input.GetKey(KeyCode.A))
         {
-            if (RawRotation - Time.deltaTime / Mathf.Abs(RawRotation - 1f) <= -RotationLimits)
+            if (RawRotation - Time.deltaTime / Mathf.Max(0.01f, Mathf.Abs(RawRotation - 1f)) <= -RotationLimits)
             {
                 RawRotation = -RotationLimits;
             }
-            else 
+            else
             //if (RawRotation <= 0)
             {
-                RawRotation -= Time.deltaTime / Mathf.Abs(RawRotation - 1f);
+                RawRotation -= Time.deltaTime / Mathf.Max(0.01f, Mathf.Abs(RawRotation - 1f));
             }
             //else if (RawRotation > 0)
             {
@@ -50,14 +53,14 @@ public class CarController : MonoBehaviour
         }
         if (Input.GetKey(KeyCode.D))
         {
-            if (RawRotation + Time.deltaTime / Mathf.Abs(RawRotation + 1f) >= RotationLimits)
+            if (RawRotation + Time.deltaTime / Mathf.Max(0.01f, Mathf.Abs(RawRotation + 1f)) >= RotationLimits)
             {
                 RawRotation = RotationLimits;
             }
-            else 
+            else
             //if (RawRotation >= 0)
             {
-                RawRotation += Time.deltaTime / Mathf.Abs(RawRotation + 1f);
+                RawRotation += Time.deltaTime / Mathf.Max(0.01f, Mathf.Abs(RawRotation + 1f));
             }
             //else if (RawRotation < 0)
             {
@@ -65,12 +68,9 @@ public class CarController : MonoBehaviour
             }
         }
 
-        if (RawRotation > 0 && transform.position.x + RawRotation * VehicleTurnSpeed > RoadWidth)
-        { transform.position = new Vector3(RoadWidth, 1, 0); }
-        else if (RawRotation < 0 && transform.position.x + RawRotation * VehicleTurnSpeed < -RoadWidth)
-        { transform.position = new Vector3(-RoadWidth, 1, 0);}
-        else
-        { transform.position += new Vector3(RawRotation * VehicleTurnSpeed, 0, 0); }
+        float movement = RawRotation * VehicleTurnSpeed * Time.deltaTime * 60f;
+        float newX = Mathf.Clamp(transform.position.x + movement, -RoadWidth, RoadWidth);
+        transform.position = new Vector3(newX, transform.position.y, transform.position.z);
     }
     public void ResetToZero()
     {
