@@ -607,6 +607,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efae1b03558b8754d8e0389db1dedcc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  goodEndingScene: Ending one scene
+  neutralEndingScene: Ending two scene
+  badEndingScene: Ending three scene
   gameOverPanel: {fileID: 165819945}
   finalScoreText: {fileID: 1568449674}
   score: 0
@@ -2360,8 +2363,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8800097779455171535, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
     - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
+      propertyPath: gameover
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
       propertyPath: EndDistance
-      value: 200
+      value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
       propertyPath: FinishLinePrefab
