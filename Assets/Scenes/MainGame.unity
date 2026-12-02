@@ -528,6 +528,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efae1b03558b8754d8e0389db1dedcc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  goodEndingScene: Ending one scene
+  neutralEndingScene: Ending two scene
+  badEndingScene: Ending three scene
   gameOverPanel: {fileID: 1804708157}
   finalScoreText: {fileID: 11765289}
   score: 0
@@ -810,17 +813,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39789aa4d21d72940add2a4ddaa71dcf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  goodEndingScene: Ending one scene
-  neutralEndingScene: Ending two scene
-  badEndingScene: Ending three scene
-  gameOverPanel: {fileID: 165819945}
-  finalScoreText: {fileID: 1568449674}
-  score: 0
-  scoreText: {fileID: 425571753}
-  drunkeyestop: {fileID: 1130140281}
-  drunkeyesbot: {fileID: 1732763609}
---- !u!4 &410786797
   m_EditorClassIdentifier: Assembly-CSharp::Obstacle
 --- !u!1 &743635662
 GameObject:
@@ -1886,12 +1878,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8800097779455171535, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
     - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
+      propertyPath: gameover
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
       propertyPath: RoadSpeed
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
       propertyPath: EndDistance
-      value: 600
+      value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
       propertyPath: FinishLinePrefab
@@ -2232,142 +2228,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1293101003}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1410843971
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 600426387482512438, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.37
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1.17565
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 3053932069409510157, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4221653175182608666, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_TagString
-      value: Obstacle
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644174712497065899, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.4442
-      objectReference: {fileID: 0}
-    - target: {fileID: 5644174712497065899, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2.434
-      objectReference: {fileID: 0}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: MoreRoad
-      value: 
-      objectReference: {fileID: 8800097779455171535, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: gameover
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: EndDistance
-      value: 2000
-      objectReference: {fileID: 0}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: FinishLinePrefab
-      value: 
-      objectReference: {fileID: 300879353891983139, guid: eeae8cce8eba34b459f8eb8e3353adf1, type: 3}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: ObstacleLengthSpacing
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: 'ObjectList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 992973330407687561, guid: 86f6ce31edd930f4aa463e3cd7763ef3, type: 3}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: 'ObjectList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 2654538416176729850, guid: 6ada33915517b4742ab534201d78215f, type: 3}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: 'ObjectList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 4933807409472283496, guid: fe903e2cdba47d640931d38cd1891867, type: 3}
-    - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: 'ObjectList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 3786326439804512758, guid: f4e73d783d681e04ca355f6c8a50af8e, type: 3}
-    - target: {fileID: 8800097779455171535, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_Name
-      value: Environment_2_Starter
-      objectReference: {fileID: 0}
-    - target: {fileID: 8800097779455171535, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
-      propertyPath: m_TagString
-      value: Obstacle
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
---- !u!1 &1568449673
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1568449676}
-  - component: {fileID: 1568449675}
-  - component: {fileID: 1568449674}
-  m_Layer: 5
-  m_Name: FinalScoreText
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1568449674
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 2.5}
-  m_SizeDelta: {x: 0, y: 5}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1558276194
 MonoBehaviour:
