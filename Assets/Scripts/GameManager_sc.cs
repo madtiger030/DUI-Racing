@@ -55,7 +55,8 @@ public class GameManager : MonoBehaviour
             instance.drunkeyesbot.SetActive(false);
         }
         instance.gameOverPanel.SetActive(true);
-        instance.engine.mute = true;
+        Debug.Log(instance.engine.name);
+        instance.engine.Stop();
         instance.scorePanel.SetActive(false);
         instance.finalScoreText.text = "SCORE: " + instance.score;
         Time.timeScale = 0f;

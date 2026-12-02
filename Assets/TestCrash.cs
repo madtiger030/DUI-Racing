@@ -18,8 +18,9 @@ public class TestCrash : MonoBehaviour
         if (other.CompareTag("Obstacle"))
         {
             Debug.Log("CRASH");
-            audioSource.PlayOneShot(crashSound);
-            audioSource.PlayOneShot(screamSound);
+            AudioSource.PlayClipAtPoint(crashSound, transform.position,0.5f);
+            AudioSource.PlayClipAtPoint(screamSound, transform.position,0.5f);
+
 
             CarController car = GetComponent<CarController>();
 
