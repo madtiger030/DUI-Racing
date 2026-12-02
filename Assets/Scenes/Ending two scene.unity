@@ -1677,6 +1677,8 @@ MonoBehaviour:
   carController: {fileID: 145208888}
   carhorn: {fileID: 145208884}
   engineSound: {fileID: 1812104333}
+  crashSound: {fileID: 0}
+  crashLeadTime: 0.2
 --- !u!4 &257685629 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 499988, guid: 1d50b2f9e77a44e4f8f6a683c95b44fa, type: 3}
@@ -5190,7 +5192,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1091957382}
         m_TargetAssemblyTypeName: EndManager, Assembly-CSharp
-        m_MethodName: PlayAgaian
+        m_MethodName: PlayAgain
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5368,6 +5370,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   EndPanel: {fileID: 351228135}
   cutsceneTime: 12
+  endingCountText: {fileID: 10352225}
 --- !u!4 &1091957383
 Transform:
   m_ObjectHideFlags: 0
