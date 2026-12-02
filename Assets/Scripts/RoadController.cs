@@ -26,7 +26,7 @@ public class RoadController : MonoBehaviour
     {
         if (TotalDistance >= EndDistance)
             return;
-        for (int i = 0; i < 50; i++)
+        for (int i = 0; i < 10; i++)
         {
             Instantiate(ObjectList[Random.Range((int)0, (int)ObjectList.Count)],
                     new Vector3(Random.Range((int)-1, (int)2) * ObstacleWidthSpacing, 0, transform.position.z + ObstacleLengthSpacing * (i + 1)),
@@ -50,7 +50,7 @@ public class RoadController : MonoBehaviour
         TotalDistance += RoadSpeed * Time.deltaTime;
         TotalDistanceDisplayValue = TotalDistance;
 
-        if (transform.position.z < 30 && SpawnedMoreRoad == false && TotalDistance < EndDistance)
+        if (transform.position.z < 9 && SpawnedMoreRoad == false && TotalDistance < EndDistance)
         {
             MoreRoadInstance = Instantiate(MoreRoad, new Vector3(0, 0, transform.position.z + RoadLength), transform.rotation);
             MoreRoadInstance.GetComponent<RoadController>().MoreRoad = MoreRoad;

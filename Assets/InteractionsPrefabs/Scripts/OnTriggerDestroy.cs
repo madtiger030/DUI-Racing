@@ -17,7 +17,7 @@ public class OnTriggerDestroy : MonoBehaviour
 
             GameManager.instance.AddScore(scoreValue);
             Destroy(gameObject);
-            AudioSource.PlayClipAtPoint(pickupSound,Camera.main.transform.position);
+            AudioSource.PlayClipAtPoint(pickupSound,Camera.main.transform.position,0.3f);
         }
     }
 }

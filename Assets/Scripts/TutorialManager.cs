@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Splines.ExtrusionShapes;
 
 public class TutorialManager : MonoBehaviour
 {
@@ -87,7 +88,11 @@ public class TutorialManager : MonoBehaviour
 
         if (gameReadyToLoad && Input.GetKeyDown(KeyCode.Return))
         {
+            RoadController.TotalDistance = 0f;
+            RoadController.finishSpawned = false;
+            GameManager.GameOver = false;
             SceneManager.LoadScene("MainGame");
+           
         }
     }
 }

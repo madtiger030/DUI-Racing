@@ -14,12 +14,12 @@ public class GameManager : MonoBehaviour
 
     public GameObject drunkeyestop;
     public GameObject drunkeyesbot;
+    public AudioSource engine;
 
   
-    private float timer;
     void Start()
     {
-        
+      
     }
 
     void Update()
@@ -29,6 +29,9 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        RoadController.TotalDistance = 0f;
+        RoadController.finishSpawned = false;
+        GameManager.GameOver = false;
         scoreText.text = "Score: 0";
         instance = this;
         gameOverPanel.SetActive(false);
@@ -52,6 +55,7 @@ public class GameManager : MonoBehaviour
             instance.drunkeyesbot.SetActive(false);
         }
         instance.gameOverPanel.SetActive(true);
+        instance.engine.mute = true;
         instance.scorePanel.SetActive(false);
         instance.finalScoreText.text = "SCORE: " + instance.score;
         Time.timeScale = 0f;
@@ -62,7 +66,9 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         GameOver = false;
         RoadController.TotalDistance = 0;
+        RoadController.finishSpawned = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        instance.engine.mute = false;
         if (drunkeyesbot != null && drunkeyestop != null)
         {
             drunkeyesbot.SetActive(true);
