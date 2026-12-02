@@ -41,6 +41,7 @@ public class EndManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainGame");
+        RoadController.TotalDistance = 0;
     }
 
     public void LeaveGame()

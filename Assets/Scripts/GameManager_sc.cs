@@ -14,8 +14,11 @@ public class GameManager : MonoBehaviour
     public static GameManager instance;
     public int score = 0;
     public TextMeshProUGUI scoreText;
+    public GameObject scorePanel;
+
     public GameObject drunkeyestop;
     public GameObject drunkeyesbot;
+
   
     private float timer;
     void Start()
@@ -51,6 +54,7 @@ public class GameManager : MonoBehaviour
             Debug.Log("Unlocked endings: " +
                 EndingTracker.GetUnlockedCount());
         }
+
     }
 
     private void Awake()
@@ -86,6 +90,7 @@ public class GameManager : MonoBehaviour
             instance.drunkeyesbot.SetActive(false);
         }
         instance.gameOverPanel.SetActive(true);
+        instance.scorePanel.SetActive(false);
         instance.finalScoreText.text = "SCORE: " + instance.score;
         Time.timeScale = 0f;
         Debug.Log("GAME OVER");
@@ -134,6 +139,14 @@ public class GameManager : MonoBehaviour
 
             Debug.Log("BAD ENDING - CRASH");
             SceneManager.LoadScene(badEndingScene);
+            SceneManager.LoadScene("Ending two scene");
+            Debug.Log("POLICE ENDING");
+
+        }
+        else
+        {
+            SceneManager.LoadScene("Ending three scene");
+            Debug.Log("CRASH ENDING");
         }
     }
 }
