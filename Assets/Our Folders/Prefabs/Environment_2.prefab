@@ -1269,7 +1269,7 @@ MonoBehaviour:
   ObjectStorage: {fileID: 4221653175182608666}
   TotalDistanceDisplayValue: 0
   gameover: 0
-  EndDistance: 600
+  EndDistance: 200
   FinishLinePrefab: {fileID: 300879353891983139, guid: eeae8cce8eba34b459f8eb8e3353adf1, type: 3}
 --- !u!1001 &752268529054126768
 PrefabInstance:
