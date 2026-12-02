@@ -16,15 +16,25 @@ public class GameManager : MonoBehaviour
     public GameObject drunkeyesbot;
     public AudioSource engine;
 
-  
+
+    [Header("Ending Scenes")]
+    [SerializeField] private string goodEndingScene = "Ending one scene";
+    [SerializeField] private string neutralEndingScene = "Ending two scene";
+    [SerializeField] private string badEndingScene = "Ending three scene";
+
+    private float timer;
     void Start()
     {
-      
+
     }
 
     void Update()
     {
-
+        if (Input.GetKeyDown(KeyCode.I))
+        {
+            EndingTracker.ResetEndings();
+            Debug.Log("Ending progress reset to 0/3!");
+        }
     }
 
     private void Awake()
@@ -34,6 +44,11 @@ public class GameManager : MonoBehaviour
         GameManager.GameOver = false;
         scoreText.text = "Score: 0";
         instance = this;
+        GameOver = false;
+        score = 0;
+        RoadController.ResetRoadState();
+        Time.timeScale = 1f;
+        scoreText.text = "Score: 0";
         gameOverPanel.SetActive(false);
     }
 
@@ -55,8 +70,7 @@ public class GameManager : MonoBehaviour
             instance.drunkeyesbot.SetActive(false);
         }
         instance.gameOverPanel.SetActive(true);
-        Debug.Log(instance.engine.name);
-        instance.engine.Stop();
+        instance.engine.mute = true;
         instance.scorePanel.SetActive(false);
         instance.finalScoreText.text = "SCORE: " + instance.score;
         Time.timeScale = 0f;
@@ -66,15 +80,8 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         GameOver = false;
-        RoadController.TotalDistance = 0;
-        RoadController.finishSpawned = false;
+        RoadController.ResetRoadState();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        instance.engine.mute = false;
-        if (drunkeyesbot != null && drunkeyestop != null)
-        {
-            drunkeyesbot.SetActive(true);
-            drunkeyestop.SetActive(true);
-        }
     }
     public void QuitGame()
     {
@@ -85,16 +92,27 @@ public class GameManager : MonoBehaviour
     }
     public void EndReached()
     {
-        int drinks = score;
-        if(drinks == 0)
-        {
-            SceneManager.LoadScene("Ending one scene");
-            Debug.Log("Good ENDING");
-        }else if(drinks <=2)
-        {
-            SceneManager.LoadScene("Ending two scene");
-            Debug.Log("POLICE ENDING");
+        if (GameOver)
+            return;
 
+        GameOver = true;
+        Time.timeScale = 1f;
+        Debug.Log("Finish line reached! Final score: " + score);
+
+        if (score == 0)
+        {
+            EndingTracker.UnlockEnding(EndingTracker.Ending.Good);
+            SceneManager.LoadScene(goodEndingScene);
+        }
+        else if (score <= 2)
+        {
+            EndingTracker.UnlockEnding(EndingTracker.Ending.Neutral);
+            SceneManager.LoadScene(neutralEndingScene);
+        }
+        else
+        {
+            EndingTracker.UnlockEnding(EndingTracker.Ending.Bad);
+            SceneManager.LoadScene(badEndingScene);
         }
     }
 }

@@ -1,4 +1,3 @@
-using JetBrains.Annotations;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,7 +6,7 @@ public class RoadController : MonoBehaviour
     public bool SpawnedMoreRoad;
     public GameObject MoreRoad;
     public GameObject MoreRoadInstance;
-    
+
     public float RoadLength;
     public float RoadSpeed;
     public int ObstacleLengthSpacing;
@@ -19,47 +18,83 @@ public class RoadController : MonoBehaviour
     public bool gameover;
     public float EndDistance = 200f;
     public GameObject FinishLinePrefab;
-    
+
     public static bool finishSpawned = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Finish Line Settings")]
+    public float FinishSpawnDistance = 30f;
+
+    private static int lastMovementFrame = -1;
+    private static float frameMovement;
+    private GameObject finishLineInstance;
+
+    public static void ResetRoadState()
+    {
+        TotalDistance = 0f;
+        finishSpawned = false;
+        lastMovementFrame = -1;
+        frameMovement = 0f;
+    }
+
     void Start()
     {
-        if (TotalDistance >= EndDistance)
+        if (TotalDistance >= EndDistance || ObjectList == null ||
+            ObjectList.Count == 0 || ObstacleLengthSpacing <= 0 ||
+            ObjectStorage == null)
             return;
-        for (int i = 0; i < 10; i++)
+
+        for (float z = ObstacleLengthSpacing / 2f; z < RoadLength;
+             z += ObstacleLengthSpacing)
         {
-            Instantiate(ObjectList[Random.Range((int)0, (int)ObjectList.Count)],
-                    new Vector3(Random.Range((int)-1, (int)2) * ObstacleWidthSpacing, 0, transform.position.z + ObstacleLengthSpacing * (i + 1)),
-                    Quaternion.identity, ObjectStorage.transform);
+            Instantiate(ObjectList[Random.Range(0, ObjectList.Count)],
+                new Vector3(Random.Range(-1, 2) * ObstacleWidthSpacing,
+                    0, transform.position.z + z),
+                Quaternion.identity, ObjectStorage.transform);
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (GameManager.GameOver)
+        if (GameManager.GameOver || Time.timeScale == 0f)
             return;
-        if (TotalDistance >= EndDistance && finishSpawned == false)
-        {
-            finishSpawned = true;
 
-            Instantiate(FinishLinePrefab,new Vector3(0,0,RoadLength),Quaternion.identity,transform);
+        if (lastMovementFrame != Time.frameCount)
+        {
+            frameMovement = RoadSpeed * Time.deltaTime *
+                (TotalDistance / 100f + 1f);
+            TotalDistance += frameMovement;
+            lastMovementFrame = Time.frameCount;
         }
 
-        transform.position -= new Vector3(0, 0, RoadSpeed * Time.deltaTime * (TotalDistance/100 + 1));
-        TotalDistance += RoadSpeed * Time.deltaTime;
+        transform.position -= new Vector3(0, 0, frameMovement);
         TotalDistanceDisplayValue = TotalDistance;
 
-        if (transform.position.z < 9 && SpawnedMoreRoad == false && TotalDistance < EndDistance)
+        if (TotalDistance >= EndDistance && !finishSpawned)
+            SpawnFinishLine();
+
+        if (transform.position.z < 30f && !SpawnedMoreRoad && MoreRoad != null)
         {
-            MoreRoadInstance = Instantiate(MoreRoad, new Vector3(0, 0, transform.position.z + RoadLength), transform.rotation);
+            MoreRoadInstance = Instantiate(MoreRoad,
+                new Vector3(0, 0, transform.position.z + RoadLength),
+                transform.rotation);
             MoreRoadInstance.GetComponent<RoadController>().MoreRoad = MoreRoad;
             SpawnedMoreRoad = true;
         }
-        if (transform.position.z < -RoadLength)
-        {
-            Destroy(this.gameObject);
-        }
+
+        if (transform.position.z < -RoadLength &&
+            (finishLineInstance == null || finishLineInstance.transform.position.z < -10f))
+            Destroy(gameObject);
     }
 
+    private void SpawnFinishLine()
+    {
+        if (FinishLinePrefab == null)
+        {
+            Debug.LogError("FinishLinePrefab is not assigned!");
+            return;
+        }
+        finishLineInstance = Instantiate(FinishLinePrefab,
+            new Vector3(0, 0, FinishSpawnDistance), Quaternion.identity, transform);
+        finishSpawned = true;
+        Debug.Log("Finish line spawned! Distance: " + TotalDistance);
+    }
 }
