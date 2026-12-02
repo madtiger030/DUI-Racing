@@ -17,22 +17,16 @@ public class CarController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GameManager.GameOver || Time.timeScale == 0f)
-            return;
-
+        //Controls the car
         Controls();
-
-        if (!Input.GetKey(KeyCode.A) &&
-            !Input.GetKey(KeyCode.D))
+        //Naturally return to 0
+        if (!Input.GetKey(KeyCode.A) && !Input.GetKey(KeyCode.D))
         {
             ResetToZero();
         }
 
-        transform.eulerAngles = new Vector3(
-            0,
-            RawRotation * RotationScaleFactor,
-            0
-        );
+
+        transform.eulerAngles = new Vector3(0, RawRotation * RotationScaleFactor, 0);
     }
 
     public void Controls()
@@ -71,20 +65,12 @@ public class CarController : MonoBehaviour
             }
         }
 
-        float movement = RawRotation * VehicleTurnSpeed *
-                 Time.deltaTime * 60f;
-
-        float newX = Mathf.Clamp(
-            transform.position.x + movement,
-            -RoadWidth,
-            RoadWidth
-        );
-
-        transform.position = new Vector3(
-            newX,
-            transform.position.y,
-            transform.position.z
-        );
+        if (RawRotation > 0 && transform.position.x + RawRotation * VehicleTurnSpeed > RoadWidth)
+        { transform.position = new Vector3(RoadWidth, 1, 0); }
+        else if (RawRotation < 0 && transform.position.x + RawRotation * VehicleTurnSpeed < -RoadWidth)
+        { transform.position = new Vector3(-RoadWidth, 1, 0);}
+        else
+        { transform.position += new Vector3(RawRotation * VehicleTurnSpeed, 0, 0); }
     }
     public void ResetToZero()
     {
