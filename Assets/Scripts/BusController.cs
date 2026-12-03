@@ -11,7 +11,7 @@ public class BusController : MonoBehaviour
     public float distanceTravelled;
     public Transform cameraTransform;
 
-    private bool crashTriggered = false;
+    public bool crashTriggered = false;
     public Image damageOverlay;
 
     void Update()
@@ -115,7 +115,7 @@ public class BusController : MonoBehaviour
 
         timer = 0f;
 
-        while (timer < 1f)
+        while (timer < 2f)
         {
             timer += Time.deltaTime;
 
@@ -126,18 +126,19 @@ public class BusController : MonoBehaviour
 
             yield return null;
         }
+        damageOverlay.gameObject.SetActive(false);
     }
     IEnumerator BusCrash()
     {
         Vector3 startPos = transform.position;
 
         Vector3 pushedPos =
-            startPos + new Vector3(-1.5f, 0f, 0f);
+            startPos + new Vector3(-3f, 0f, 3f);
 
         Quaternion startRot = transform.rotation;
 
         Quaternion tippedRot =
-            startRot * Quaternion.Euler(0f, 180f, 0f);
+            startRot * Quaternion.Euler(0f, -163f, 0f);
 
         float timer = 0f;
 

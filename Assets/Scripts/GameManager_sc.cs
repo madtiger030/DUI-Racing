@@ -16,6 +16,8 @@ public class GameManager : MonoBehaviour
     public GameObject drunkeyesbot;
     public AudioSource engine;
 
+    public CarHorn carHorn;
+
 
     [Header("Ending Scenes")]
     [SerializeField] private string goodEndingScene = "Ending one scene";
@@ -25,7 +27,7 @@ public class GameManager : MonoBehaviour
     private float timer;
     void Start()
     {
-
+     
     }
 
     void Update()
@@ -39,6 +41,9 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        engine.enabled = true;
+        carHorn.canHonk = true;
+        
         RoadController.TotalDistance = 0f;
         RoadController.finishSpawned = false;
         GameManager.GameOver = false;
@@ -70,7 +75,8 @@ public class GameManager : MonoBehaviour
             instance.drunkeyesbot.SetActive(false);
         }
         instance.gameOverPanel.SetActive(true);
-        instance.engine.mute = true;
+        instance.engine.Stop();
+        instance.carHorn.canHonk = false;
         instance.scorePanel.SetActive(false);
         instance.finalScoreText.text = "SCORE: " + instance.score;
         Time.timeScale = 0f;

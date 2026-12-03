@@ -15,6 +15,7 @@ public class EndingRoadController : MonoBehaviour
 
     public AudioSource engineSound;
     public AudioSource crashSound;
+    public AudioSource wheelSound;
     public float crashLeadTime = 0.2f;
 
     void Start()
@@ -36,6 +37,8 @@ public class EndingRoadController : MonoBehaviour
 
             if (crashSound != null)
                 crashSound.Play();
+            if (wheelSound != null)
+                wheelSound.Play();
         }
 
         if (distanceTravelled >= stopDistance)

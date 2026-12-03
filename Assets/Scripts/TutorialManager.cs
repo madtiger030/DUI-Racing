@@ -7,7 +7,7 @@ public class TutorialManager : MonoBehaviour
 {
     public GameObject tutorialScreen;
     public GameObject bottleInstruction;
-
+    public AudioSource engineSound;
     public CarController carController;
     public RoadController roadController;
     public CarHorn carHorn;
@@ -26,6 +26,7 @@ public class TutorialManager : MonoBehaviour
         carController.enabled = false;
         roadController.enabled = false;
         carHorn.canHonk = false;
+        engineSound.enabled = false;
         bottleInstruction.SetActive(false);
     }
     public void FadeComplete()
@@ -63,7 +64,7 @@ public class TutorialManager : MonoBehaviour
         {
             tutorialStarted = true;
             bottleInstruction.SetActive(false);
-
+            engineSound.enabled = true;
             carController.enabled = true;
             roadController.enabled = true;
             carHorn.canHonk = true;
@@ -74,6 +75,7 @@ public class TutorialManager : MonoBehaviour
         {
             tutorialFinished = true;
 
+            engineSound.enabled = false;
             tutorialComplete.SetActive(true);
 
             carController.enabled = false;
@@ -88,9 +90,11 @@ public class TutorialManager : MonoBehaviour
 
         if (gameReadyToLoad && Input.GetKeyDown(KeyCode.Return))
         {
+            engineSound.enabled = true;
             RoadController.TotalDistance = 0f;
             RoadController.finishSpawned = false;
             GameManager.GameOver = false;
+            
             SceneManager.LoadScene("MainGame");
            
         }
