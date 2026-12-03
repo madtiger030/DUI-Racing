@@ -1893,7 +1893,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
       propertyPath: EndDistance
-      value: 650
+      value: 550
       objectReference: {fileID: 0}
     - target: {fileID: 5723140924514581289, guid: 41d0a31ba19a50f4586208f0ffaaf9fd, type: 3}
       propertyPath: FinishLinePrefab
